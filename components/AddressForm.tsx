@@ -134,7 +134,7 @@ export function AddressForm({
   return (
     // A soft, still glow behind the address box so it's where the eye lands.
     <div className="rise relative w-full" style={{ "--d": "260ms" } as React.CSSProperties}>
-      <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[48px] bg-violet/25 blur-3xl" aria-hidden />
+      <div className="pointer-events-none absolute -inset-y-6 inset-x-0 -z-10 rounded-[48px] sm:-inset-x-6 bg-violet/25 blur-3xl" aria-hidden />
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -166,7 +166,7 @@ export function AddressForm({
             }}
             aria-invalid={error || state === "invalid" ? true : undefined}
             aria-describedby="address-status"
-            className="h-full min-w-0 flex-1 bg-transparent font-mono text-[15px] text-ink placeholder:font-sans placeholder:text-base placeholder:text-ink-muted outline-none focus:outline-none focus-visible:outline-none sm:placeholder:text-lg"
+            className="h-full min-w-0 flex-1 bg-transparent font-mono text-base text-ink sm:text-[15px] placeholder:font-sans placeholder:text-base placeholder:text-ink-muted outline-none focus:outline-none focus-visible:outline-none sm:placeholder:text-lg"
           />
 
           {state === "valid" ? (
