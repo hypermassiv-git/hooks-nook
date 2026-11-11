@@ -50,19 +50,14 @@ export function Hero() {
 export function TopBar({ children, onHome }: { children: React.ReactNode; onHome: () => void }) {
   return (
     <header className="flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:pt-8">
-      <div className="flex items-baseline justify-between gap-4 sm:block">
-        <button
-          type="button"
-          onClick={onHome}
-          aria-label="Hook's Nook, back to the start"
-          className="text-gradient whitespace-nowrap font-display text-xl tracking-title sm:text-2xl"
-        >
-          Hook&apos;s Nook
-        </button>
-        <p className="whitespace-nowrap text-xs text-ink-muted sm:mt-0.5">
-          <Credit />
-        </p>
-      </div>
+      <button
+        type="button"
+        onClick={onHome}
+        aria-label="Hook's Nook, back to the start"
+        className="text-gradient self-start whitespace-nowrap font-display text-xl tracking-title sm:self-auto sm:text-2xl"
+      >
+        Hook&apos;s Nook
+      </button>
       <div className="w-full sm:max-w-xl">{children}</div>
     </header>
   );
