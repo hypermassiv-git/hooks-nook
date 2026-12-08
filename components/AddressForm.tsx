@@ -221,15 +221,7 @@ function Status({ error, state, typed }: { error: string | null; state: ReturnTy
         <span className="font-semibold text-ink">{typed}</span> of {ADDRESS_LENGTH} characters
       </span>
     );
-  return (
-    <span className="flex items-center gap-2 text-ink-secondary">
-      <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-low" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" />
-        <path d="m9 12 2 2 4-4" />
-      </svg>
-      Read-only. Nothing to connect or sign.
-    </span>
-  );
+  return null;
 }
 
 function WalletIcon({ className }: { className?: string }) {

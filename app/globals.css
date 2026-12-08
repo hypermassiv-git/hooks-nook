@@ -232,15 +232,16 @@ body::before {
 
 /* Gold sparkles: four-point glints that flash and fade. */
 .gold-spark {
-  opacity: 0.5;
+  opacity: 0.3;
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0 0 8px rgba(255, 205, 110, 0.9));
+  filter: drop-shadow(0 0 4px rgba(255, 205, 110, 0.45));
 }
+/* A quiet glint: fades up to just over half strength, then rests for the rest of the cycle. */
 @keyframes gold-spark {
-  0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(0deg); }
-  12% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(45deg); }
-  20% { opacity: 0.85; transform: translate(-50%, -50%) scale(0.85) rotate(60deg); }
-  32% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(90deg); }
+  0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+  12% { opacity: 0.55; transform: translate(-50%, -50%) scale(1) rotate(20deg); }
+  20% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.9) rotate(30deg); }
+  32% { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(40deg); }
 }
 
 /* Motion only for people who haven't asked for less of it; otherwise the scene is drawn still. */

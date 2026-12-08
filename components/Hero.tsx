@@ -36,10 +36,10 @@ export function Hero() {
   return (
     <div className="mx-auto max-w-2xl text-center">
       <h1 className="rise text-gradient font-display text-4xl leading-tight tracking-title sm:text-5xl lg:text-6xl">Hook&apos;s Nook</h1>
-      <p className="rise mt-5 text-base leading-relaxed text-ink-secondary sm:text-lg" style={{ "--d": "180ms" } as React.CSSProperties}>
+      <p className="rise mt-5 text-base leading-relaxed text-ink-secondary sm:text-lg" style={{ "--d": "140ms" } as React.CSSProperties}>
         All your Neverland rewards, gathered in one place.
       </p>
-      <p className="rise mt-4 text-sm text-ink-secondary" style={{ "--d": "220ms" } as React.CSSProperties}>
+      <p className="rise mt-4 text-sm text-ink-secondary" style={{ "--d": "240ms" } as React.CSSProperties}>
         <Credit />
       </p>
     </div>

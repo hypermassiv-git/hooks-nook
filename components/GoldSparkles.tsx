@@ -5,20 +5,20 @@ import type { CSSProperties } from "react";
 type Spark = { x: number; y: number; size: number; dur: number; delay: number; phone?: boolean; phoneOnly?: boolean };
 
 const SPARKS: Spark[] = [
-  { x: 7, y: 5, size: 30, dur: 5.2, delay: 0, phone: true },
-  { x: 14, y: 30, size: 16, dur: 4.4, delay: 1.6 },
-  { x: 4, y: 52, size: 22, dur: 6.1, delay: 3.1 },
-  { x: 12, y: 74, size: 32, dur: 5.6, delay: 0.9 },
-  { x: 7, y: 92, size: 19, dur: 4.8, delay: 2.4, phone: true },
-  { x: 93, y: 8, size: 24, dur: 4.9, delay: 2.0, phone: true },
-  { x: 86, y: 26, size: 35, dur: 6.3, delay: 0.4 },
-  { x: 95, y: 44, size: 16, dur: 4.2, delay: 3.6 },
-  { x: 88, y: 64, size: 24, dur: 5.4, delay: 1.2 },
-  { x: 91, y: 94, size: 30, dur: 5.9, delay: 4.1, phone: true },
-  { x: 30, y: 4, size: 16, dur: 4.6, delay: 2.9 },
-  { x: 70, y: 96, size: 19, dur: 5.1, delay: 1.9, phone: true },
+  { x: 7, y: 5, size: 18, dur: 5.2, delay: 0, phone: true },
+  { x: 14, y: 30, size: 10, dur: 4.4, delay: 1.6 },
+  { x: 4, y: 52, size: 13, dur: 6.1, delay: 3.1 },
+  { x: 12, y: 74, size: 19, dur: 5.6, delay: 0.9 },
+  { x: 7, y: 92, size: 11, dur: 4.8, delay: 2.4, phone: true },
+  { x: 93, y: 8, size: 14, dur: 4.9, delay: 2.0, phone: true },
+  { x: 86, y: 26, size: 21, dur: 6.3, delay: 0.4 },
+  { x: 95, y: 44, size: 10, dur: 4.2, delay: 3.6 },
+  { x: 88, y: 64, size: 14, dur: 5.4, delay: 1.2 },
+  { x: 91, y: 94, size: 18, dur: 5.9, delay: 4.1, phone: true },
+  { x: 30, y: 4, size: 10, dur: 4.6, delay: 2.9 },
+  { x: 70, y: 96, size: 11, dur: 5.1, delay: 1.9, phone: true },
   // Sits in the gap between the credit and the address box on a phone.
-  { x: 14, y: 51, size: 18, dur: 4.7, delay: 3.3, phone: true, phoneOnly: true },
+  { x: 14, y: 51, size: 11, dur: 4.7, delay: 3.3, phone: true, phoneOnly: true },
 ];
 
 

@@ -167,14 +167,14 @@ export function RewardsHub() {
   if (state.kind === "idle" || onLanding) {
     return (
       // One focused screen: the promise, the address box, and nothing else competing for attention.
-      <section className="relative isolate flex min-h-[86dvh] flex-col justify-center py-12">
+      <section className="relative isolate min-h-[86dvh] pb-12 pt-20 sm:pt-28">
         <GoldSparkles />
         <Hero />
-        <div className="relative mx-auto mt-10 w-full max-w-3xl sm:mt-12">
+        <div className="relative mx-auto mt-10 w-full max-w-2xl">
           {state.kind === "searching" ? (
             <SearchProgress address={state.address} progress={state.progress} />
           ) : !mounted ? (
-            <div className="h-[148px] w-full sm:h-[112px]" aria-hidden />
+            <div className="h-[168px] w-full sm:h-[108px]" aria-hidden />
           ) : (
             <>
               <AddressForm initial="" busy={false} onSubmit={load} />
