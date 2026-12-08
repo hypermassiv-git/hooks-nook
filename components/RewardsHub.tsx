@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AddressForm } from "@/components/AddressForm";
 import { ClaimStop } from "@/components/ClaimStop";
 import { dustAmount } from "@/components/DustBlock";
+import { Explainer } from "@/components/Explainer";
 import { Hero, TopBar } from "@/components/Hero";
 import { RecentWallets } from "@/components/RecentWallets";
 import { type Progress, SearchProgress, START_PROGRESS } from "@/components/SearchProgress";
@@ -169,8 +170,9 @@ export function RewardsHub() {
 
   if (state.kind === "idle" || onLanding) {
     return (
-      // One focused screen: the promise, the address box, and nothing else competing for attention.
-      <section className="relative isolate min-h-[86dvh] pb-12 pt-20 sm:pt-28">
+      // The explainer sets the landing's height, so the gap down to the disclaimer stays the same on
+      // tall screens. While searching it's hidden, and the min-height stops the disclaimer jumping up.
+      <section className={`relative isolate pb-12 pt-20 sm:pt-28 ${searching ? "min-h-[86dvh]" : ""}`}>
         <Hero />
         <div className="relative mx-auto mt-10 w-full max-w-2xl">
           {state.kind === "searching" ? (
@@ -184,6 +186,7 @@ export function RewardsHub() {
             </>
           )}
         </div>
+        {state.kind === "idle" && mounted && <Explainer />}
       </section>
     );
   }
