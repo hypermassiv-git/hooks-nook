@@ -11,7 +11,7 @@ export function DustNote({ s }: { s: RewardSection }) {
   const lock = s.dustOptions?.find((o) => o.id === "infinite");
   const now = s.dustOptions?.find((o) => o.id === "now");
   return (
-    <p className="mt-4 rounded-2xl bg-white/[0.05] p-4 text-sm leading-relaxed text-ink-secondary">
+    <p className="mt-4 rounded-panel bg-white/[0.03] ring-1 ring-white/10 p-4 text-sm leading-relaxed text-ink-secondary">
       {lock && now ? (
         <>
           Lock it to keep all <span className="font-semibold text-ink">{tokenAmount(lock.net.amount)} DUST</span> and earn

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addressState } from "@/lib/orb";
+import { addressState } from "@/lib/addressState";
 
 describe("address box states", () => {
   it("tells typing, complete and impossible apart", () => {

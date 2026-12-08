@@ -1,7 +1,7 @@
 import { CheckIcon } from "@/components/TokenRow";
 import { linesUsd } from "@/lib/data/amounts";
 import type { SourceId, SourceValues } from "@/lib/data/assemble";
-import { shortAddress, tokenAmount, usdCents } from "@/lib/format";
+import { shortAddress, tokenAmount, money } from "@/lib/format";
 
 export type SourceProgress<K extends SourceId = SourceId> =
   | { state: "searching" }
@@ -34,12 +34,12 @@ export function foundText<K extends SourceId>(id: K, value: SourceValues[K]): st
     if (v.lockCount === 0) return "No veDUST locks found";
     const locks = `${v.lockCount} ${v.lockCount === 1 ? "lock" : "locks"}`;
     const usd = linesUsd(v.lines);
-    return usd > 0 ? `${usdCents(usd)} in USDC across ${locks}` : `Nothing waiting across ${locks}`;
+    return usd > 0 ? `${money(usd)} in USDC across ${locks}` : `Nothing waiting across ${locks}`;
   }
   const v = value as SourceValues["merkl"];
   const lines = [...v.lp.lines, ...v.other.lines];
   const usd = linesUsd(lines);
-  if (usd > 0) return `${usdCents(usd)} waiting`;
+  if (usd > 0) return `${money(usd)} waiting`;
   return lines.length ? "Rewards waiting" : "Nothing on Merkl";
 }
 
@@ -54,7 +54,7 @@ export function SearchProgress({ address, progress }: { address: string; progres
         <span className="label block">Searching the nook</span>
         <span className="block truncate font-mono text-sm text-ink-secondary">{shortAddress(address)}</span>
       </p>
-      <ul className="mt-5 divide-y divide-white/[0.08]">
+      <ul className="mt-5 divide-y divide-white/5">
         {ROWS.map((row) => {
           const p = progress[row.id];
           return (
@@ -67,11 +67,11 @@ export function SearchProgress({ address, progress }: { address: string; progres
                     <CheckIcon />
                   </span>
                 ) : (
-                  <span className="flex size-6 items-center justify-center rounded-full bg-medium/15 text-sm font-bold text-medium">!</span>
+                  <span className="flex size-6 items-center justify-center rounded-full bg-medium/15 text-sm font-semibold text-medium">!</span>
                 )}
               </span>
               <span className={`min-w-0 flex-1 ${p.state === "searching" ? "text-ink-secondary" : "font-semibold"}`}>
-                {p.state === "searching" ? `${row.searching}...` : p.state === "done" ? foundText(row.id, p.value) : row.failed}
+                {p.state === "searching" ? `${row.searching}…` : p.state === "done" ? foundText(row.id, p.value) : row.failed}
               </span>
             </li>
           );

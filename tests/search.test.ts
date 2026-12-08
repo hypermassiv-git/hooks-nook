@@ -9,7 +9,7 @@ describe("search lines", () => {
   it("says what each source found", () => {
     expect(foundText("dust", mockSource(ADDR, "dust"))).toBe("Found 8,454 DUST");
     expect(foundText("revenue", mockSource(ADDR, "revenue"))).toBe("$21.85 in USDC across 3 locks");
-    expect(foundText("merkl", mockSource(ADDR, "merkl"))).toMatch(/^\$\d[\d,]*\.\d\d waiting$/);
+    expect(foundText("merkl", mockSource(ADDR, "merkl"))).toMatch(/^\$\d[\d,]*(\.\d\d)? waiting$/);
   });
 
   it("says plainly when there's nothing", () => {

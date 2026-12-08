@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { Badge } from "@/components/Badge";
+import { Notice } from "@/components/Notice";
 import { dustAmount, DustNote } from "@/components/DustBlock";
-import { CheckIcon, ExternalIcon, isDust, TokenRow } from "@/components/TokenRow";
-import { tokenAmount, usdCents } from "@/lib/format";
+import { CheckIcon, isDust, TokenRow } from "@/components/TokenRow";
+import { tokenAmount, money } from "@/lib/format";
 import { SECTION_INFO, type Stop } from "@/lib/stops";
 
 const ROWS_SHOWN = 3;
@@ -34,25 +36,25 @@ export function ClaimStop({
     <article className="panel p-5 sm:p-6" aria-labelledby={`stop-${stop.id}`}>
       <header className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <div className="min-w-0 flex-1">
-          <h2 id={`stop-${stop.id}`} className="text-[1.18rem] font-semibold sm:text-[1.24rem]">
+          <h2 id={`stop-${stop.id}`} className="text-lg font-semibold tracking-[0.02em]">
             {stop.title}
           </h2>
           <p className="text-sm text-ink-muted">{SECTION_INFO[s.id].blurb}</p>
         </div>
         {done ? (
-          <span className="flex items-center gap-1.5 text-sm font-semibold text-low">
-            <CheckIcon />
+          <Badge tone="low">
+            <CheckIcon className="size-3.5" />
             All claimed
-          </span>
+          </Badge>
         ) : s.status === "ok" && (
           <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:w-auto">
             {/* DUST is shown in DUST, never in dollars. */}
-            <span className="whitespace-nowrap text-2xl font-bold tabular-nums text-reward">
-              {isDustCard ? `${tokenAmount(dustAmount(s))} DUST` : usdCents(s.totalUsd)}
+            <span className="whitespace-nowrap text-2xl font-semibold tabular-nums text-reward">
+              {isDustCard ? `${tokenAmount(dustAmount(s))} DUST` : money(s.totalUsd)}
             </span>
             <a href={s.claimUrl} target="_blank" rel="noopener noreferrer" onClick={onOpen} className="btn-primary h-11 whitespace-nowrap px-5 text-sm">
               {stop.cta}
-              <ExternalIcon />
+              <span aria-hidden>↗</span>
             </a>
           </div>
         )}
@@ -63,17 +65,21 @@ export function ClaimStop({
       )}
 
       {done ? null : s.status === "error" ? (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/[0.05] p-4 text-sm">
-          <span className="text-ink-secondary">{s.error}</span>
-          <button type="button" className="btn-ghost h-9" onClick={onRetry}>
-            Try again
-          </button>
-        </div>
+        <Notice
+          className="mt-4"
+          action={
+            <button type="button" className="btn-ghost h-9" onClick={onRetry}>
+              Try again
+            </button>
+          }
+        >
+          {s.error}
+        </Notice>
       ) : isDustCard ? (
         <DustNote s={s} />
       ) : (
-        <div className="mt-4 rounded-2xl bg-white/[0.05] px-4 py-2 text-sm">
-          <div className="divide-y divide-white/[0.08]">
+        <div className="mt-4 rounded-panel bg-white/[0.03] ring-1 ring-white/10 px-4 py-2 text-sm">
+          <div className="divide-y divide-white/5">
             {shown.map((r) => (
               <TokenRow key={r.key} t={r.t} label={r.label} />
             ))}

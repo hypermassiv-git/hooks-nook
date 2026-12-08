@@ -1,6 +1,7 @@
+import { Notice } from "@/components/Notice";
 import { dustAmount } from "@/components/DustBlock";
 import { EXPLORER_ADDRESS } from "@/config/links";
-import { shortAddress, tokenAmount, usdCents } from "@/lib/format";
+import { shortAddress, tokenAmount, money } from "@/lib/format";
 import type { RewardsResponse } from "@/lib/data/types";
 import { SECTION_INFO } from "@/lib/stops";
 
@@ -13,7 +14,7 @@ export function SummaryRail({ data, refreshing, onRefresh }: { data: RewardsResp
   return (
     <aside className="panel p-5 sm:p-6 lg:sticky lg:top-6" aria-label="Summary">
       <p className="label">Ready to claim</p>
-      <p className="mt-2 text-4xl font-bold tabular-nums text-reward">{usdCents(data.totalUsd)}</p>
+      <p className="mt-2 text-3xl font-semibold tabular-nums text-reward">{money(data.totalUsd)}</p>
       {dust > 0 && <p className="mt-1 text-sm font-semibold text-lavender">Plus {tokenAmount(dust)} DUST</p>}
 
       {parts.length > 0 && (
@@ -37,14 +38,14 @@ export function SummaryRail({ data, refreshing, onRefresh }: { data: RewardsResp
               ) : s.id === "dust" ? (
                 `${tokenAmount(dust)} DUST`
               ) : (
-                usdCents(s.totalUsd)
+                money(s.totalUsd)
               )}
             </dd>
           </div>
         ))}
       </dl>
 
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4 text-xs text-ink-muted">
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-ink-muted">
         <span>
           <a
             href={EXPLORER_ADDRESS(data.address)}
@@ -54,13 +55,16 @@ export function SummaryRail({ data, refreshing, onRefresh }: { data: RewardsResp
           >
             {shortAddress(data.address)}
           </a>
-          <span className="block pt-1">{refreshing ? "Refreshing..." : `Updated at ${time}`}</span>
+          <span className="block pt-1" aria-live="polite">{refreshing ? "Checking…" : `Checked at ${time}`}</span>
         </span>
         <button type="button" className="btn-ghost h-9" onClick={onRefresh} disabled={refreshing}>
+          <span className={refreshing ? "animate-spin" : ""} aria-hidden>
+            ↻
+          </span>
           Refresh
         </button>
       </div>
-      {data.mode === "mock" && <p className="mt-3 text-xs text-medium">Sample data. Set DATA_MODE=live to read real rewards.</p>}
+      {data.mode === "mock" && <Notice className="mt-3">Sample data. Set DATA_MODE=live to read real rewards.</Notice>}
     </aside>
   );
 }

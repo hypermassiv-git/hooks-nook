@@ -1,12 +1,12 @@
 "use client";
 
-import { shortAddress, tokenAmount, usdCents } from "@/lib/format";
+import { shortAddress, tokenAmount, money } from "@/lib/format";
 import type { RecentWallet } from "@/lib/recent";
 
 /** What was waiting last time this wallet was checked. */
 function lastTotal(r: RecentWallet): string | null {
   const parts = [];
-  if (r.totalUsd > 0) parts.push(usdCents(r.totalUsd));
+  if (r.totalUsd > 0) parts.push(money(r.totalUsd));
   if (r.dust > 0) parts.push(`${tokenAmount(r.dust)} DUST`);
   return parts.length ? parts.join(" + ") : null;
 }
@@ -32,7 +32,7 @@ export function RecentWallets({
             <button
               type="button"
               onClick={() => onPick(w.address)}
-              className="flex items-center gap-2 rounded-l-full py-1.5 pl-3 pr-1 text-xs transition-colors hover:bg-white/10"
+              className="flex items-center gap-2 rounded-l-full py-1.5 pl-3 pr-1 text-xs transition-colors hover:bg-white/5"
             >
               <span className="font-mono">{shortAddress(w.address)}</span>
               {total && <span className="font-semibold tabular-nums text-reward">{total}</span>}
@@ -41,7 +41,7 @@ export function RecentWallets({
               type="button"
               onClick={() => onRemove(w.address)}
               aria-label={`Forget ${shortAddress(w.address)} on this device`}
-              className="flex size-7 items-center justify-center rounded-r-full text-ink-muted transition-colors hover:bg-white/10 hover:text-ink"
+              className="flex size-7 items-center justify-center rounded-r-full text-ink-muted transition-colors hover:bg-white/5 hover:text-ink"
             >
               <svg viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
                 <path d="M7 7l10 10M17 7 7 17" />

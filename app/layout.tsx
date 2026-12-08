@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cinzel, Quicksand } from "next/font/google";
 import "./globals.css";
 
@@ -7,6 +7,9 @@ const cinzel = Cinzel({ subsets: ["latin"], weight: ["400", "700"], variable: "-
 
 const TITLE = "Hook's Nook: All your Neverland rewards in one place";
 const DESCRIPTION = "See every Neverland reward waiting for you, with a direct link to claim each one. Read-only, no wallet needed.";
+
+// Tints the browser bar on phones to match the night-purple backdrop.
+export const viewport: Viewport = { themeColor: "#12002c" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hooks-nook.vercel.app"),
@@ -21,7 +24,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
   },

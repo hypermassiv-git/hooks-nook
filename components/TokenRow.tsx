@@ -1,5 +1,5 @@
 import { TokenIcon } from "@/components/TokenIcon";
-import { tokenAmount, usdCents } from "@/lib/format";
+import { tokenAmount, money } from "@/lib/format";
 import type { TokenAmount } from "@/lib/data/types";
 
 const KNOWN = ["usdc", "wmon", "mon", "dust", "ausd", "usdt0", "shmon", "smon", "gmon", "weth", "wbtc", "syzusd", "earnausd"];
@@ -29,16 +29,8 @@ export function TokenRow({ t, label }: { t: TokenAmount; label?: string }) {
           {label && <span className="block truncate text-xs text-ink-muted">{label}</span>}
         </span>
       </span>
-      <span className="shrink-0 tabular-nums text-ink-secondary">{t.usd !== null ? usdCents(t.usd) : isDust(t) ? "" : "No price"}</span>
+      <span className="shrink-0 tabular-nums text-ink-secondary">{t.usd !== null ? money(t.usd) : isDust(t) ? "" : "No price"}</span>
     </div>
-  );
-}
-
-export function ExternalIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" />
-    </svg>
   );
 }
 

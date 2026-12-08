@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon } from "@/components/TokenRow";
-import { addressState } from "@/lib/orb";
+import { addressState } from "@/lib/addressState";
 
 const ADDRESS_RE = /^0x[0-9a-fA-F]{40}$/;
 const ADDRESS_LENGTH = 42;
@@ -91,7 +91,7 @@ export function AddressForm({
               autoCorrect="off"
               autoCapitalize="off"
               spellCheck={false}
-              placeholder="0x..."
+              placeholder="0x…"
               value={value}
               onChange={(e) => {
                 setValue(e.target.value);
@@ -99,18 +99,18 @@ export function AddressForm({
               }}
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? "address-error" : undefined}
-              className="h-11 w-full rounded-full bg-black/20 pl-5 pr-20 font-mono text-base text-ink ring-1 ring-white/10 placeholder:text-ink-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-strong"
+              className="h-11 w-full rounded-full bg-black/20 pl-5 pr-20 font-mono text-base font-normal text-ink ring-1 ring-white/10 placeholder:text-ink-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-strong"
             />
             <button
               type="button"
               onClick={paste}
-              className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-full px-3.5 text-sm font-semibold text-lavender transition-colors hover:bg-white/10"
+              className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-full px-3.5 text-sm font-semibold text-lavender transition-colors hover:bg-white/5"
             >
               Paste
             </button>
           </div>
           <button type="submit" className="btn-primary h-11 px-5 text-sm" disabled={busy}>
-            {busy ? "Checking..." : "Check"}
+            {busy ? "Checking…" : "Check"}
           </button>
         </div>
         {error && (
@@ -133,8 +133,8 @@ export function AddressForm({
 
   return (
     // A soft, still glow behind the address box so it's where the eye lands.
-    <div className="rise relative w-full" style={{ "--d": "260ms" } as React.CSSProperties}>
-      <div className="pointer-events-none absolute -inset-y-6 inset-x-0 -z-10 rounded-[48px] sm:-inset-x-6 bg-violet/25 blur-3xl" aria-hidden />
+    <div className="rise relative w-full" style={{ "--d": "240ms" } as React.CSSProperties}>
+      <div className="pointer-events-none absolute -inset-y-6 inset-x-0 -z-10 rounded-[48px] sm:-inset-x-6 bg-violet/35 blur-3xl glow-pulse motion-reduce:opacity-70" aria-hidden />
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -166,7 +166,7 @@ export function AddressForm({
             }}
             aria-invalid={error || state === "invalid" ? true : undefined}
             aria-describedby="address-status"
-            className="h-full min-w-0 flex-1 bg-transparent font-mono text-base text-ink sm:text-[15px] placeholder:font-sans placeholder:text-base placeholder:text-ink-muted outline-none focus:outline-none focus-visible:outline-none sm:placeholder:text-lg"
+            className="h-full min-w-0 flex-1 bg-transparent font-mono text-base font-normal text-ink sm:text-[15px] placeholder:font-sans placeholder:text-base placeholder:text-ink-muted outline-none focus:outline-none focus-visible:outline-none sm:placeholder:text-lg"
           />
 
           {state === "valid" ? (
@@ -181,20 +181,20 @@ export function AddressForm({
             <button
               type="button"
               onClick={paste}
-              className="h-9 shrink-0 rounded-full px-3.5 text-sm font-semibold text-lavender transition-colors hover:bg-white/10"
+              className="h-9 shrink-0 rounded-full px-3.5 text-sm font-semibold text-lavender transition-colors hover:bg-white/5"
             >
               Paste
             </button>
           )}
 
           <button type="submit" className="btn-primary hidden h-12 shrink-0 px-7 sm:inline-flex" disabled={busy}>
-            {busy ? "Checking..." : "Check rewards"}
+            {busy ? "Checking…" : "Check rewards"}
           </button>
         </div>
 
         {/* On a phone the main button sits under the box, full width and easy to reach. */}
         <button type="submit" className="btn-primary mt-3 h-14 w-full sm:hidden" disabled={busy}>
-          {busy ? "Checking..." : "Check rewards"}
+          {busy ? "Checking…" : "Check rewards"}
         </button>
 
         <p

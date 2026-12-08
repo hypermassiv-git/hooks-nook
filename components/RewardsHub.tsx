@@ -4,14 +4,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AddressForm } from "@/components/AddressForm";
 import { ClaimStop } from "@/components/ClaimStop";
 import { dustAmount } from "@/components/DustBlock";
-import { GoldSparkles } from "@/components/GoldSparkles";
 import { Hero, TopBar } from "@/components/Hero";
 import { RecentWallets } from "@/components/RecentWallets";
 import { type Progress, SearchProgress, START_PROGRESS } from "@/components/SearchProgress";
 import { SummaryRail } from "@/components/SummaryRail";
 import { assembleRewards, SOURCE_IDS, type SourceId, type SourceResults, type SourceValues } from "@/lib/data/assemble";
 import type { RewardsResponse } from "@/lib/data/types";
-import { addressState } from "@/lib/orb";
+import { addressState } from "@/lib/addressState";
 import { type RecentWallet, readRecent, removeRecent, saveRecent } from "@/lib/recent";
 import { buildStops } from "@/lib/stops";
 
@@ -19,6 +18,7 @@ import { buildStops } from "@/lib/stops";
 const REVEAL_GAP_MS = 220;
 /** A short pause on the finished search before the results replace it. */
 const SETTLE_MS = 450;
+const MIN_REFRESH_MS = 600;
 
 type State =
   | { kind: "idle" }
@@ -59,6 +59,7 @@ export function RewardsHub() {
     const id = ++requestId.current;
     const current = () => id === requestId.current;
     const prev = stateRef.current;
+    const startedAt = Date.now();
     const silent = opts.silent && prev.kind === "ready" && prev.data.address.toLowerCase() === address.toLowerCase();
 
     if (silent) setState({ ...prev, refreshing: true });
@@ -102,6 +103,8 @@ export function RewardsHub() {
         );
       }),
     );
+    // Checking again stays visible for a moment, as in Wisdom of the Wind, so it never just flickers.
+    if (silent) await wait(Math.max(0, startedAt + MIN_REFRESH_MS - Date.now()));
     if (!current()) return;
 
     if (SOURCE_IDS.every((s) => settled[s].status === "rejected")) {
@@ -168,7 +171,6 @@ export function RewardsHub() {
     return (
       // One focused screen: the promise, the address box, and nothing else competing for attention.
       <section className="relative isolate min-h-[86dvh] pb-12 pt-20 sm:pt-28">
-        <GoldSparkles />
         <Hero />
         <div className="relative mx-auto mt-10 w-full max-w-2xl">
           {state.kind === "searching" ? (
@@ -198,7 +200,7 @@ export function RewardsHub() {
         {state.kind === "searching" && <SearchProgress address={state.address} progress={state.progress} />}
 
         {state.kind === "error" && (
-          <div className="panel mx-auto max-w-3xl p-5 text-center sm:p-6">
+          <div className="panel mx-auto max-w-3xl p-8 text-center">
             <p className="text-ink-secondary">{state.message}</p>
             <button type="button" className="btn-ghost mt-4" onClick={() => load(state.address)}>
               Try again
@@ -237,9 +239,10 @@ function Results({
   return (
     <div className="rise grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-6">
       <SummaryRail data={data} refreshing={refreshing} onRefresh={onRefresh} />
-      <div className="flex min-w-0 flex-col gap-4">
+      {/* Dimmed while checking again, as in Wisdom of the Wind. */}
+      <div className={`flex min-w-0 flex-col gap-4 transition-opacity duration-200 ${refreshing ? "opacity-50" : ""}`}>
         {stops.length === 0 ? (
-          <div className="panel p-6 text-center sm:p-8">
+          <div className="panel p-8 text-center">
             <p className="font-semibold">You&apos;re all caught up</p>
             <p className="mt-1 text-sm text-ink-secondary">Nothing is waiting to be claimed right now.</p>
           </div>

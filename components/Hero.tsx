@@ -34,12 +34,12 @@ export function Credit() {
  */
 export function Hero() {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <div className="mx-auto max-w-3xl text-center font-normal">
       <h1 className="rise text-gradient font-display text-4xl leading-tight tracking-title sm:text-5xl lg:text-6xl">Hook&apos;s Nook</h1>
-      <p className="rise mt-5 text-base leading-relaxed text-ink-secondary sm:text-lg" style={{ "--d": "140ms" } as React.CSSProperties}>
+      <p className="rise mt-5 text-lg leading-relaxed text-ink-secondary sm:text-xl" style={{ "--d": "120ms" } as React.CSSProperties}>
         All your Neverland rewards, gathered in one place.
       </p>
-      <p className="rise mt-4 text-sm text-ink-secondary" style={{ "--d": "240ms" } as React.CSSProperties}>
+      <p className="rise mt-3 text-sm text-ink-secondary" style={{ "--d": "180ms" } as React.CSSProperties}>
         <Credit />
       </p>
     </div>
@@ -54,7 +54,7 @@ export function TopBar({ children, onHome }: { children: React.ReactNode; onHome
         type="button"
         onClick={onHome}
         aria-label="Hook's Nook, back to the start"
-        className="text-gradient self-start whitespace-nowrap font-display text-xl tracking-title sm:self-auto sm:text-2xl"
+        className="text-gradient self-start whitespace-nowrap font-display text-xl font-normal tracking-title sm:self-auto sm:text-2xl"
       >
         Hook&apos;s Nook
       </button>

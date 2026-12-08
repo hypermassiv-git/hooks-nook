@@ -1,29 +1,12 @@
 /** Beginner-friendly number formatting. */
 
-export function pct(rate: number, digits = 1): string {
-  return `${(rate * 100).toFixed(digits)}%`;
-}
-
 export function usd(amount: number, digits = 0): string {
-  // Avoid "-$0" for tiny negatives that round to zero.
-  const sign = amount < 0 && Math.abs(amount) >= 0.5 * 10 ** -digits ? "-" : "";
+  // A true minus sign (U+2212), and no "−$0" for tiny negatives that round to zero.
+  const sign = amount < 0 && Math.abs(amount) >= 0.5 * 10 ** -digits ? "\u2212" : "";
   return `${sign}$${Math.abs(amount).toLocaleString("en-US", {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   })}`;
-}
-
-export function signedUsd(amount: number): string {
-  return amount >= 0 ? `+${usd(amount)}` : usd(amount);
-}
-
-export function listJoin(items: string[]): string {
-  if (items.length <= 1) return items[0] ?? "";
-  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
-}
-
-export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
 /** Token amounts: enough digits to be useful without a wall of decimals. */
@@ -40,6 +23,14 @@ export function usdCents(amount: number): string {
   return usd(amount, 2);
 }
 
+/** Dollar amounts, shared with Mermaid Maths: cents under $100 (dropped when they're .00), whole dollars above. */
+export function money(amount: number): string {
+  const whole = Math.abs(Math.round(amount * 100)) % 100 === 0;
+  if (Math.abs(amount) < 100 && whole && Math.abs(amount) >= 1) return usd(amount, 0);
+  if (Math.abs(amount) < 100) return (amount < 0 ? "\u2212" : "") + usdCents(Math.abs(amount));
+  return usd(amount);
+}
+
 export function shortAddress(address: string): string {
-  return `${address.slice(0, 6)}...${address.slice(-4)}`;
+  return `${address.slice(0, 6)}…${address.slice(-4)}`;
 }
