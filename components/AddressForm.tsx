@@ -18,12 +18,15 @@ export function AddressForm({
   busy,
   onSubmit,
   compact = false,
+  children,
 }: {
   initial: string;
   busy: boolean;
   onSubmit: (address: string) => void;
   /** Slim version for the top bar once results are showing. */
   compact?: boolean;
+  /** Landing only: shown under the button while the box is empty, e.g. the Check again chips. */
+  children?: React.ReactNode;
 }) {
   const [value, setValue] = useState(initial);
   const [error, setError] = useState<string | null>(null);
@@ -188,23 +191,28 @@ export function AddressForm({
           )}
 
           <button type="submit" className="btn-primary hidden h-12 shrink-0 px-7 sm:inline-flex" disabled={busy}>
-            {busy ? "Checking…" : "Check rewards"}
+            {busy ? "Finding…" : "Find rewards"}
           </button>
         </div>
 
-        {/* On a phone the main button sits under the box, full width and easy to reach. */}
-        <button type="submit" className="btn-primary mt-3 h-14 w-full sm:hidden" disabled={busy}>
-          {busy ? "Checking…" : "Check rewards"}
-        </button>
+        {/* On a phone the main button sits under the box, the same size as Wisdom of the Wind's. */}
+        <div className="mt-3 flex justify-center sm:hidden">
+          <button type="submit" className="btn-primary" disabled={busy}>
+            {busy ? "Finding…" : "Find rewards"}
+          </button>
+        </div>
 
+        {/* One slot under the button: the status while typing or after an error, otherwise (with an
+            empty box) whatever was passed in. They never show together, so the chips sit close. */}
         <p
           id="address-status"
           role={error ? "alert" : undefined}
           aria-live="polite"
-          className="mt-4 flex min-h-5 items-center justify-center gap-2 px-2 text-center text-sm"
+          className="flex items-center justify-center gap-2 px-2 text-center text-sm empty:hidden [&:not(:empty)]:mt-4"
         >
           <Status error={error} state={state} typed={typed} />
         </p>
+        {children && !error && typed === 0 && <div className="mt-4">{children}</div>}
       </form>
     </div>
   );

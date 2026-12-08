@@ -172,7 +172,7 @@ export function RewardsHub() {
     return (
       // The explainer sets the landing's height, so the gap down to the disclaimer stays the same on
       // tall screens. While searching it's hidden, and the min-height stops the disclaimer jumping up.
-      <section className={`relative isolate pb-12 pt-20 sm:pt-28 ${searching ? "min-h-[86dvh]" : ""}`}>
+      <section className={`relative isolate pt-20 sm:pt-28 ${searching ? "min-h-[86dvh] pb-12" : "pb-4 sm:pb-12"}`}>
         <Hero />
         <div className="relative mx-auto mt-10 w-full max-w-2xl">
           {state.kind === "searching" ? (
@@ -181,8 +181,11 @@ export function RewardsHub() {
             <div className="h-[168px] w-full sm:h-[108px]" aria-hidden />
           ) : (
             <>
-              <AddressForm initial="" busy={false} onSubmit={load} />
-              <RecentWallets wallets={recent} onPick={load} onRemove={(a) => setRecent(removeRecent(a))} />
+              <AddressForm initial="" busy={false} onSubmit={load}>
+                {recent.length > 0 && (
+                  <RecentWallets wallets={recent} onPick={load} onRemove={(a) => setRecent(removeRecent(a))} />
+                )}
+              </AddressForm>
             </>
           )}
         </div>

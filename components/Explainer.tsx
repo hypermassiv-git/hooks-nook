@@ -26,6 +26,7 @@ const IN_W = 220;
 const color = (id: SectionId) => SECTION_INFO[id].color;
 const vars = (v: Record<string, string>) => v as CSSProperties;
 
+/** 64px from what's above and below on phones, 96px on wider screens (the landing's padding plus the disclaimer's margin). */
 export function Explainer() {
   const ref = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(false);
@@ -56,7 +57,7 @@ export function Explainer() {
   });
 
   return (
-    <section ref={ref} className="mx-auto mt-[60px] w-full max-w-5xl" aria-label="What Hook's Nook does">
+    <section ref={ref} className={`mx-auto w-full max-w-5xl mt-16 sm:mt-24`} aria-label="What Hook's Nook does">
       <p className="sr-only">
         Neverland and Merkl pay rewards in four different places: DUST rewards, veDUST revenue, LP rewards and Merkl
         rewards. Hook&apos;s Nook checks all four for your wallet and shows them together.

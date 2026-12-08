@@ -23,7 +23,7 @@ export function RecentWallets({
 }) {
   if (!wallets.length) return null;
   return (
-    <div className="mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="Recent wallets">
+    <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Recent wallets">
       <span className="text-xs text-ink-muted">Check again:</span>
       {wallets.map((w) => {
         const total = lastTotal(w);
