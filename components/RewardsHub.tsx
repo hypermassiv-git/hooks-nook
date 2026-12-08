@@ -3,16 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AddressForm } from "@/components/AddressForm";
 import { ClaimStop } from "@/components/ClaimStop";
-import { dustAmount } from "@/components/DustBlock";
 import { Explainer } from "@/components/Explainer";
 import { Hero, TopBar } from "@/components/Hero";
-import { RecentWallets } from "@/components/RecentWallets";
 import { type Progress, SearchProgress, START_PROGRESS } from "@/components/SearchProgress";
 import { SummaryRail } from "@/components/SummaryRail";
 import { assembleRewards, SOURCE_IDS, type SourceId, type SourceResults, type SourceValues } from "@/lib/data/assemble";
 import type { RewardsResponse } from "@/lib/data/types";
 import { addressState } from "@/lib/addressState";
-import { type RecentWallet, readRecent, removeRecent, saveRecent } from "@/lib/recent";
 import { buildStops } from "@/lib/stops";
 
 /** Each line of the search waits at least this long after the one before, so fast answers don't flash past. */
@@ -49,7 +46,6 @@ function setHash(address: string | null) {
 export function RewardsHub() {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [mounted, setMounted] = useState(false);
-  const [recent, setRecent] = useState<RecentWallet[]>([]);
   // Claim pages opened during this visit. Cleared when a different address is checked.
   const [opened, setOpened] = useState<Set<string>>(new Set());
   const requestId = useRef(0);
@@ -120,26 +116,22 @@ export function RewardsHub() {
     if (!current()) return;
     setState({ kind: "ready", data, refreshing: false });
     setHash(data.address);
-    setRecent(
-      saveRecent({
-        address: data.address,
-        totalUsd: data.totalUsd,
-        dust: dustAmount(data.sections.find((s) => s.id === "dust" && s.status === "ok")),
-        at: Date.now(),
-      }),
-    );
   }, []);
 
   const goHome = useCallback(() => {
     requestId.current++;
     setHash(null);
     setState({ kind: "idle" });
-    setRecent(readRecent());
   }, []);
 
-  // On first load: remember recent wallets, and open a shared or bookmarked /#0x... link straight away.
+  // On first load: open a shared or bookmarked /#0x... link straight away.
   useEffect(() => {
-    setRecent(readRecent());
+    // Wallets are no longer remembered. Clear any list an earlier version saved on this device.
+    try {
+      window.localStorage.removeItem("hooks-nook:recent");
+    } catch {
+      // Storage can be blocked; there's nothing to clear then.
+    }
     setMounted(true);
     const fromLink = hashAddress();
     if (fromLink) load(fromLink);
@@ -178,15 +170,9 @@ export function RewardsHub() {
           {state.kind === "searching" ? (
             <SearchProgress address={state.address} progress={state.progress} />
           ) : !mounted ? (
-            <div className="h-[168px] w-full sm:h-[108px]" aria-hidden />
+            <div className="h-[124px] w-full sm:h-[72px]" aria-hidden />
           ) : (
-            <>
-              <AddressForm initial="" busy={false} onSubmit={load}>
-                {recent.length > 0 && (
-                  <RecentWallets wallets={recent} onPick={load} onRemove={(a) => setRecent(removeRecent(a))} />
-                )}
-              </AddressForm>
-            </>
+            <AddressForm initial="" busy={false} onSubmit={load} />
           )}
         </div>
         {state.kind === "idle" && mounted && <Explainer />}

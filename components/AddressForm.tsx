@@ -18,15 +18,12 @@ export function AddressForm({
   busy,
   onSubmit,
   compact = false,
-  children,
 }: {
   initial: string;
   busy: boolean;
   onSubmit: (address: string) => void;
   /** Slim version for the top bar once results are showing. */
   compact?: boolean;
-  /** Landing only: shown under the button while the box is empty, e.g. the Check again chips. */
-  children?: React.ReactNode;
 }) {
   const [value, setValue] = useState(initial);
   const [error, setError] = useState<string | null>(null);
@@ -202,8 +199,7 @@ export function AddressForm({
           </button>
         </div>
 
-        {/* One slot under the button: the status while typing or after an error, otherwise (with an
-            empty box) whatever was passed in. They never show together, so the chips sit close. */}
+        {/* The status line only takes space when it has something to say. */}
         <p
           id="address-status"
           role={error ? "alert" : undefined}
@@ -212,7 +208,6 @@ export function AddressForm({
         >
           <Status error={error} state={state} typed={typed} />
         </p>
-        {children && !error && typed === 0 && <div className="mt-4">{children}</div>}
       </form>
     </div>
   );
