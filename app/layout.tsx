@@ -12,7 +12,7 @@ const DESCRIPTION = "See every Neverland reward waiting for you, with a direct l
 export const viewport: Viewport = { themeColor: "#12002c" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hooks-nook.vercel.app"),
+  metadataBase: new URL("https://hooksnook.neverland.money"),
   title: TITLE,
   description: DESCRIPTION,
   // Used for link previews in X, Telegram, Discord, iMessage and Slack.
